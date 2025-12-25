@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-inj-dark: #060411;
+  --color-inj-card: rgba(26, 21, 46, 0.8); /* 半透明毛玻璃基底 */
+  --color-inj-primary: #8B5CF6;  /* 核心紫 */
+  --color-inj-secondary: #00F2FF; /* 依然保留一点青色作为点缀高光 */
+  --color-inj-text: #ffffff;
+  --color-inj-muted: #9CA3AF;
+
+  --background-image-hero-glow: radial-gradient(
+    circle at 50% -10%, 
+    rgba(139, 92, 246, 0.3) 0%, 
+    rgba(76, 29, 149, 0.1) 50%, 
+    transparent 80%
+  );
+  
+  --background-image-tech-purple-base: linear-gradient(
+    to bottom right, 
+    #0f0c29 0%,   
+    #060411 50%,  
+    #020205 100%
+  );
+}
+
+body {
+  background-image: var(--background-image-tech-purple-base);
+  background-color: var(--color-inj-dark);
+  color: var(--color-inj-text);
+  font-family: 'Inter', -apple-system, sans-serif; /* 恢复现代字体 */
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* 现代感网格 */
+.bg-grid {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+}
+
+/* 毛玻璃卡片效果 */
+.glass-card {
+  @apply backdrop-blur-xl bg-inj-card border border-white/10 shadow-2xl;
+}
